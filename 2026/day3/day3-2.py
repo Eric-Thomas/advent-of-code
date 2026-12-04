@@ -8,10 +8,9 @@ with open("inputs/day3-data.txt", "r") as fp:
             if grid[row][col] == "#":
                 trees.append((row, col))
 
-
     set_of_trees = set(trees)
 
-    squares = 0
+    squares = set()
     for i in range(len(trees)):
         for j in range(i + 1, len(trees)):
             row1, col1 = trees[i]
@@ -21,6 +20,8 @@ with open("inputs/day3-data.txt", "r") as fp:
             dy = row1 - row2
 
             if (row1 + dx, col1 + dy) in set_of_trees and (row1 - (dy - dx), col1 + (dy + dx)) in set_of_trees:
-                squares += 1
+                squares.add(
+                    tuple(sorted([trees[i], trees[j], (row1 + dx, col1 + dy), (row1 - (dy - dx), col1 + (dy + dx))]))
+                )
 
-    print(squares // 2)
+    print(len(squares))
